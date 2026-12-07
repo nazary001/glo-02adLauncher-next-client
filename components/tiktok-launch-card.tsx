@@ -62,6 +62,7 @@ import {
   type TiktokLocaleConfig,
 } from "@/lib/tiktok-launch";
 import { TEAM } from "@/lib/team";
+import { TiktokReadyLanding } from "./tiktok-ready-landing";
 import type { TiktokConfigEntry } from "./use-tiktok";
 import type { RememberedIdentity } from "./tiktok-identity";
 import type { SessionUser } from "./user-menu";
@@ -818,8 +819,13 @@ export function TiktokLaunchCard({
             <Field
               label="Landing URL"
               need={has(needLanding, "Landing URL")}
-              tip="Paste only the base URL. LION drops the query string and appends its own tracking (utm, mb, pixel, cl). The suggestions are the landings the team's TikTok campaigns run right now — every one is on LION's allowed domains."
+              tip={
+                TEAM.ttReadyLinks
+                  ? "Pick a ready landing (LION's Campaign URL Builder: niche · language · Direct or a quiz template) and its domain — 🎲 rolls another one that serves the page itself — or paste a base URL below. LION drops the query string and appends its own tracking (utm, mb, pixel, cl)."
+                  : "Paste only the base URL. LION drops the query string and appends its own tracking (utm, mb, pixel, cl). The suggestions are the landings the team's TikTok campaigns run right now — every one is on LION's allowed domains."
+              }
             >
+              {TEAM.ttReadyLinks ? <TiktokReadyLanding value={card.landingUrl} onChange={(url) => patch({ landingUrl: url })} idPrefix={ids.landing} /> : null}
               <div className="relative">
                 <GlobeIcon className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-faint" />
                 <input

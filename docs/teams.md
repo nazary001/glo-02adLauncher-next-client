@@ -169,6 +169,20 @@ The list is `lib/hs-ready-links.ts` (read off the builder 13.10, Clothes 25.11; 
 `tests/hs-ready-links.test.ts`) — another template, niche or language is one more row there. To offer
 it to GLO-01 as well, set `hsReadyLinks: true` in its entry in `lib/team.ts`.
 
+## Ready landings on the TikTok card (GLO-02)
+
+Above the TikTok card's Landing URL (and in Autofill → Change all → Landing URL) GLO-02 picks a landing
+the way LION's Campaign URL Builder builds one (#ADX [HIGH], Facebook / TikTok, High Offers): the
+landing — Digital Marketing (MKD), Cars, Clothes, Loans in EN / ES / FR / PT and Benefits in EN / ES / FR;
+the direct article or one of the 21 quiz templates; the menu's niche column and language row filter the
+418 rows — and its domain, one of the builder's 35 that serve the page themselves (🎲 rolls another;
+another landing keeps the picked domain). The builder's default `fast-flow.org` redirects to a second
+domain, so it is never offered; a link on it is recognised and flagged. A pick only fills the field,
+which stays free text: a pasted link launches as before, and LION appends its tracking (`mb=glo-02`).
+
+The list is `lib/tt-ready-links.ts` (read off the builder 07.12; pinned by `tests/tt-ready-links.test.ts`).
+To offer it to another team, set `ttReadyLinks: true` in its entry in `lib/team.ts`.
+
 The Creatives field of the GLO-02 and GLO-04 cards carries no "one ad per creative (LION)" note
 (`hsCreativesNote: false`, owner ask 13.10); GLO-01 keeps it.
 

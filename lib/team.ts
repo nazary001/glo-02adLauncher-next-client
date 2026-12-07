@@ -48,6 +48,10 @@ export type TeamConfig = {
    *  Builder hands a buyer) as a pick above the link field. The link stays free text either way;
    *  without this it is only ever pasted, as it always was on the first team. */
   hsReadyLinks: boolean;
+  /** The TikTok Launch card (and its Autofill) offers the partner's ready TikTok landings
+   *  (lib/tt-ready-links — LION's Campaign URL Builder, #ADX [HIGH]) as a pick of landing + domain
+   *  above the Landing URL field. The field stays free text either way; without this it is pasted. */
+  ttReadyLinks: boolean;
   /** The HS card's Creatives field carries the note "one ad per creative (LION)", as it always did
    *  on the first team. false — the field carries no note. */
   hsCreativesNote: boolean;
@@ -98,6 +102,7 @@ const TEAMS: Record<TeamId, TeamConfig> = {
     ownerTools: ["accounts", "autoLandings", "tokens", "sessions", "avKeys", "users"],
     pagesRegistry: true,
     hsReadyLinks: false,
+    ttReadyLinks: false,
     hsCreativesNote: true,
     personalAccounts: true,
     sharedPools: true,
@@ -140,6 +145,9 @@ const TEAMS: Record<TeamId, TeamConfig> = {
     // Owner ask 13.10: the team picks the partner's Cars / MKD landings from a list on the card
     // (Clothes joined them 25.11).
     hsReadyLinks: true,
+    // Owner ask 07.12: «только по гло 2 нужно им сделать чтобы не вручную они ссылку ставили а чтобы сразу
+    // в лаунчер были зашиты ссылки по тик току … сделай удобный выбор» — the builder's TikTok landings.
+    ttReadyLinks: true,
     // Owner ask 13.10: "one ad per creative (LION) вот эту надпись убери с лаунчера для команды гло 2".
     hsCreativesNote: false,
     // Owner ask 13.10: "из списка акаунтов убери личку … чтобы были только норм аки".
@@ -175,6 +183,8 @@ const TEAMS: Record<TeamId, TeamConfig> = {
     // As on GLO-02: the partner's Cars / MKD / Clothes landings as a pick on the card, no
     // "one ad per creative (LION)" note, business ad accounts only.
     hsReadyLinks: true,
+    // No TikTok on GLO-04 (platforms: []); the TikTok pick was asked for GLO-02 only (07.12).
+    ttReadyLinks: false,
     hsCreativesNote: false,
     personalAccounts: false,
     sharedPools: false,

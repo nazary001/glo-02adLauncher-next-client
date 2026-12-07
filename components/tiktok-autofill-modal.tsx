@@ -22,6 +22,7 @@ import { MultiSelect } from "./multi-select";
 import { SearchSelect } from "./search-select";
 import { COUNTRIES, type RichOption } from "@/lib/catalog";
 import { limitMoney, limitMoneyCents } from "@/lib/types";
+import { TEAM } from "@/lib/team";
 import {
   TIKTOK_AD_TEXTS_MAX,
   TIKTOK_BID_MAX,
@@ -51,6 +52,7 @@ import {
   tiktokAutofillTakes,
 } from "@/lib/tiktok-autofill";
 import { SwitchTile, cloneTiktokCard, freshTiktokCard, type TiktokCard } from "./tiktok-launch-card";
+import { TiktokReadyLanding } from "./tiktok-ready-landing";
 import type { TiktokConfigEntry } from "./use-tiktok";
 import type { RememberedIdentity } from "./tiktok-identity";
 
@@ -377,6 +379,7 @@ function ChangeAllPanel({ cards, names, advertiserOptions, configs, landings, id
           "Landing URL",
           landingBase ? `${landingBase.host}/${landingBase.path}` : draft.landingUrl || "—",
           <>
+            {TEAM.ttReadyLinks ? <TiktokReadyLanding value={draft.landingUrl} onChange={(url) => set({ landingUrl: url })} idPrefix="ttaf-landing" /> : null}
             <input
               id="ttaf-landing"
               value={draft.landingUrl}
@@ -391,7 +394,7 @@ function ChangeAllPanel({ cards, names, advertiserOptions, configs, landings, id
                 <option key={u} value={u} />
               ))}
             </datalist>
-            <p className={hint}>Paste only the base URL — LION drops the query string and appends its own tracking. The (landing) in every campaign name follows.</p>
+            <p className={hint}>{TEAM.ttReadyLinks ? "Pick a ready landing and its domain, or paste a base URL" : "Paste only the base URL"} — LION drops the query string and appends its own tracking. The (landing) in every campaign name follows.</p>
           </>,
         )}
         {group(
